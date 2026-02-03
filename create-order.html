@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יצירת הזמנה | YoBeZ</title>
+    <link rel="stylesheet" href="auth-modal.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #FF6B35 0%, #004E89 100%); color: white; padding: 20px 0; margin-bottom: 40px; }
+        .header-content { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        .form-container { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .form-title { font-size: 24px; margin-bottom: 30px; color: #2C3E50; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; font-family: inherit; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #FF6B35; box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .steps { display: flex; justify-content: space-between; margin-bottom: 40px; }
+        .step { flex: 1; text-align: center; padding: 20px; border-radius: 8px; background: #f9f9f9; margin: 0 10px; }
+        .step.active { background: #FF6B35; color: white; }
+        .form-section { display: none; }
+        .form-section.active { display: block; }
+        .buttons { display: flex; gap: 15px; margin-top: 30px; }
+        .btn { flex: 1; padding: 12px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-primary { background: #FF6B35; color: white; }
+        .btn-primary:hover { background: #E55A2B; transform: translateY(-2px); }
+        .btn-secondary { background: #ddd; color: #333; }
+        .btn-secondary:hover { background: #ccc; }
+        .summary { background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        .summary-row:last-child { border-bottom: none; }
+        .price-total { font-size: 20px; font-weight: bold; color: #FF6B35; }
+        .success-message { display: none; background: #2ECC71; color: white; padding: 20px; border-radius: 8px; text-align: center; margin-top: 20px; }
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .steps { flex-direction: column; }
+            .step { margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>📦 יצירת הזמנה חדשה</h1>
+            <p>שלח משלוח בקלות ובמהירות</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <h2 class="form-title">יצירת הזמנה</h2>
+
+            <div class="steps">
+                <div class="step active" id="step1-indicator">
+                    <div style="font-size: 24px; font-weight: bold; margin-bottom: 10px;">1</div>
+                    <div>כתובת איסוף</div>
+                </div>
+                <div class="step" id="step2-indicator">
+                    <div style="font-size: 24px; font-weight: bold; margin-bottom: 10px;">2</div>
+                    <div>כתובת משלוח</div>
+                </div>
+                <div class="step" id="step3-indicator">
+                    <div style="font-size: 24px; font-weight: bold; margin-bottom: 10px;">3</div>
+                    <div>פרטי המשלוח</div>
+                </div>
+                <div class="step" id="step4-indicator">
+                    <div style="font-size: 24px; font-weight: bold; margin-bottom: 10px;">4</div>
+                    <div>סיכום</div>
+                </div>
+            </div>
+
+            <form id="order-form">
+                <!-- Step 1: Pickup Address -->
+                <div class="form-section active" id="step1">
+                    <h3>כתובת איסוף</h3>
+                    <div class="form-group">
+                        <label>עיר</label>
+                        <input type="text" id="pickup-city" required>
+                    </div>
+                    <div class="form-group">
+                        <label>רחוב</label>
+                        <input type="text" id="pickup-street" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>מספר בית</label>
+                            <input type="text" id="pickup-building" required>
+                        </div>
+                        <div class="form-group">
+                            <label>דירה</label>
+                            <input type="text" id="pickup-apartment">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Delivery Address -->
+                <div class="form-section" id="step2">
+                    <h3>כתובת משלוח</h3>
+                    <div class="form-group">
+                        <label>עיר</label>
+                        <input type="text" id="delivery-city" required>
+                    </div>
+                    <div class="form-group">
+                        <label>רחוב</label>
+                        <input type="text" id="delivery-street" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>מספר בית</label>
+                            <input type="text" id="delivery-building" required>
+                        </div>
+                        <div class="form-group">
+                            <label>דירה</label>
+                            <input type="text" id="delivery-apartment">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Package Details -->
+                <div class="form-section" id="step3">
+                    <h3>פרטי המשלוח</h3>
+                    <div class="form-group">
+                        <label>קטגוריה</label>
+                        <select id="category" required>
+                            <option value="">בחר קטגוריה</option>
+                            <option value="documents">מסמכים</option>
+                            <option value="small">חבילה קטנה (עד 5 ק"ג)</option>
+                            <option value="medium">חבילה בינונית (5-15 ק"ג)</option>
+                            <option value="large">חבילה גדולה (15-50 ק"ג)</option>
+                            <option value="furniture">רהיטים</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>תיאור המשלוח</label>
+                        <textarea id="description" rows="4" placeholder="תאר את תוכן המשלוח..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>הערות מיוחדות</label>
+                        <textarea id="notes" rows="3" placeholder="הערות נוספות..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Step 4: Summary -->
+                <div class="form-section" id="step4">
+                    <h3>סיכום ההזמנה</h3>
+                    <div class="summary">
+                        <div class="summary-row">
+                            <span>כתובת איסוף:</span>
+                            <span id="summary-pickup">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>כתובת משלוח:</span>
+                            <span id="summary-delivery">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>קטגוריה:</span>
+                            <span id="summary-category">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>מחיר משוער:</span>
+                            <span class="price-total" id="summary-price">₪ 0</span>
+                        </div>
+                    </div>
+                    <div class="form-group checkbox-group" style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="confirm-order" required>
+                        <label for="confirm-order" style="margin: 0;">אני מאשר את פרטי ההזמנה</label>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button type="button" class="btn btn-secondary" id="prev-btn" onclick="previousStep()" style="display:none;">הקודם</button>
+                    <button type="button" class="btn btn-primary" id="next-btn" onclick="nextStep()">הבא</button>
+                </div>
+            </form>
+
+            <div class="success-message" id="success-message">
+                ✅ ההזמנה נוצרה בהצלחה! נהג יגיע בקרוב
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-modal.js"></script>
+    <script>
+        let currentStep = 1;
+
+        function showStep(step) {
+            document.querySelectorAll('.form-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById('step' + step).classList.add('active');
+            document.getElementById('step' + step + '-indicator').classList.add('active');
+            
+            document.getElementById('prev-btn').style.display = step === 1 ? 'none' : 'block';
+            document.getElementById('next-btn').textContent = step === 4 ? 'אישור הזמנה' : 'הבא';
+            
+            if (step === 4) {
+                updateSummary();
+            }
+            
+            currentStep = step;
+        }
+
+        function nextStep() {
+            if (currentStep === 4) {
+                completeOrder();
+            } else {
+                showStep(currentStep + 1);
+            }
+        }
+
+        function previousStep() {
+            showStep(currentStep - 1);
+        }
+
+        function updateSummary() {
+            const pickup = document.getElementById('pickup-city').value + ', ' + document.getElementById('pickup-street').value;
+            const delivery = document.getElementById('delivery-city').value + ', ' + document.getElementById('delivery-street').value;
+            const category = document.getElementById('category').value;
+            
+            document.getElementById('summary-pickup').textContent = pickup;
+            document.getElementById('summary-delivery').textContent = delivery;
+            document.getElementById('summary-category').textContent = category;
+            
+            const prices = {
+                'documents': 15,
+                'small': 25,
+                'medium': 40,
+                'large': 60,
+                'furniture': 100
+            };
+            
+            const price = prices[category] || 0;
+            document.getElementById('summary-price').textContent = '₪ ' + price;
+        }
+
+        function completeOrder() {
+            const order = {
+                id: 'ORD-' + Math.random().toString(36).substr(2, 9).toUpperCase(),
+                pickupCity: document.getElementById('pickup-city').value,
+                deliveryCity: document.getElementById('delivery-city').value,
+                category: document.getElementById('category').value,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+            
+            localStorage.setItem('yobez_order', JSON.stringify(order));
+            
+            document.getElementById('order-form').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+
+        showStep(1);
+    </script>
+</body>
+</html>

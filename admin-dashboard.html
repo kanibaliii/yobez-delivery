@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פנל ניהול | YoBeZ</title>
+    <link rel="stylesheet" href="auth-modal.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #FF6B35 0%, #004E89 100%); color: white; padding: 20px 0; margin-bottom: 40px; }
+        .header-content { max-width: 1400px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .header-content h1 { font-size: 28px; }
+        .logout-btn { padding: 10px 20px; background: rgba(255,255,255,0.2); border: 1px solid white; color: white; border-radius: 6px; cursor: pointer; }
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .stat-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; border-top: 4px solid #FF6B35; }
+        .stat-number { font-size: 36px; font-weight: bold; color: #FF6B35; margin-bottom: 10px; }
+        .stat-label { color: #666; font-size: 14px; }
+        .section { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .section-title { font-size: 22px; margin-bottom: 20px; color: #2C3E50; border-bottom: 2px solid #FF6B35; padding-bottom: 10px; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table th, .table td { padding: 12px; text-align: right; border-bottom: 1px solid #eee; }
+        .table th { background: #f9f9f9; font-weight: 600; }
+        .table tr:hover { background: #f5f5f5; }
+        .status-badge { padding: 5px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+        .status-active { background: #d4edda; color: #155724; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-inactive { background: #f8d7da; color: #721c24; }
+        .btn { padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; transition: all 0.3s; font-size: 14px; }
+        .btn-primary { background: #FF6B35; color: white; }
+        .btn-primary:hover { background: #E55A2B; }
+        .btn-secondary { background: #ddd; color: #333; }
+        .btn-secondary:hover { background: #ccc; }
+        .btn-sm { padding: 5px 10px; font-size: 12px; }
+        .chart { background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        .chart-placeholder { height: 200px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 14px; }
+        @media (max-width: 768px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .header-content { flex-direction: column; gap: 15px; }
+            .table { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>⚙️ פנל ניהול YoBeZ</h1>
+            <button class="logout-btn" onclick="logout()">התנתק</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Statistics -->
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="stat-number">1,250</div>
+                <div class="stat-label">משלוחים היום</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">5,840</div>
+                <div class="stat-label">משתמשים פעילים</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1,200</div>
+                <div class="stat-label">נהגים פעילים</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">₪ 42,500</div>
+                <div class="stat-label">הכנסה היום</div>
+            </div>
+        </div>
+
+        <!-- Orders Overview -->
+        <div class="section">
+            <h2 class="section-title">📊 סקירת משלוחים</h2>
+            
+            <div class="chart">
+                <div class="chart-placeholder">📈 גרף משלוחים (ממתין לאינטגרציה)</div>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>מזהה הזמנה</th>
+                        <th>לקוח</th>
+                        <th>נהג</th>
+                        <th>סטטוס</th>
+                        <th>סכום</th>
+                        <th>פעולות</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ORD-001250</td>
+                        <td>דוד כהן</td>
+                        <td>משה לוי</td>
+                        <td><span class="status-badge status-active">הושלמה</span></td>
+                        <td>₪ 35</td>
+                        <td><button class="btn btn-secondary btn-sm">צפה</button></td>
+                    </tr>
+                    <tr>
+                        <td>ORD-001249</td>
+                        <td>שרה גולדמן</td>
+                        <td>יוסי בן דוד</td>
+                        <td><span class="status-badge status-active">בדרך</span></td>
+                        <td>₪ 45</td>
+                        <td><button class="btn btn-secondary btn-sm">צפה</button></td>
+                    </tr>
+                    <tr>
+                        <td>ORD-001248</td>
+                        <td>אברהם רוזנברג</td>
+                        <td>אלי כהן</td>
+                        <td><span class="status-badge status-pending">ממתין</span></td>
+                        <td>₪ 25</td>
+                        <td><button class="btn btn-secondary btn-sm">צפה</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Users Management -->
+        <div class="section">
+            <h2 class="section-title">👥 ניהול משתמשים</h2>
+            
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>שם</th>
+                        <th>סוג</th>
+                        <th>אימייל</th>
+                        <th>סטטוס</th>
+                        <th>הצטרפות</th>
+                        <th>פעולות</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>דוד כהן</td>
+                        <td>לקוח</td>
+                        <td>david@yobez.local</td>
+                        <td><span class="status-badge status-active">פעיל</span></td>
+                        <td>2024-01-15</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm">עדכן</button>
+                            <button class="btn btn-secondary btn-sm">מחק</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>משה לוי</td>
+                        <td>נהג</td>
+                        <td>moshe@yobez.local</td>
+                        <td><span class="status-badge status-active">פעיל</span></td>
+                        <td>2024-01-10</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm">עדכן</button>
+                            <button class="btn btn-secondary btn-sm">מחק</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>שרה גולדמן</td>
+                        <td>לקוח</td>
+                        <td>sarah@yobez.local</td>
+                        <td><span class="status-badge status-pending">ממתין אישור</span></td>
+                        <td>2024-02-01</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm">אשר</button>
+                            <button class="btn btn-secondary btn-sm">דחה</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Driver Verification -->
+        <div class="section">
+            <h2 class="section-title">🚕 אישור נהגים</h2>
+            
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>שם נהג</th>
+                        <th>רישיון</th>
+                        <th>רכב</th>
+                        <th>סטטוס</th>
+                        <th>פעולות</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>יוסי בן דוד</td>
+                        <td>123456789</td>
+                        <td>טויוטה פריוס</td>
+                        <td><span class="status-badge status-active">מאושר</span></td>
+                        <td><button class="btn btn-secondary btn-sm">צפה</button></td>
+                    </tr>
+                    <tr>
+                        <td>אלי כהן</td>
+                        <td>987654321</td>
+                        <td>הונדה סיוויק</td>
+                        <td><span class="status-badge status-pending">ממתין</span></td>
+                        <td>
+                            <button class="btn btn-primary btn-sm">אשר</button>
+                            <button class="btn btn-secondary btn-sm">דחה</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Analytics -->
+        <div class="section">
+            <h2 class="section-title">📈 ניתוח</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="chart">
+                    <div class="chart-placeholder">📊 הכנסות חודשיות</div>
+                </div>
+                <div class="chart">
+                    <div class="chart-placeholder">⭐ דירוגים ממוצעים</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-modal.js"></script>
+</body>
+</html>
